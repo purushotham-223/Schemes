@@ -1,0 +1,110 @@
+[
+  {
+    "name": "PM Kisan Samman Nidhi (PM-KISAN)",
+    "category": "Agriculture",
+    "age": "18+",
+    "occupation": "Farmer",
+    "income": "Low to Medium",
+    "state": "All",
+    "gender": "All",
+    "benefit": "₹6,000 per year in 3 equal installments of ₹2,000 directly to bank accounts.",
+    "details": "Provides income support to all landholding farmer families across the country to enable them to take care of agricultural expenses.",
+    "apply_link": "https://pmkisan.gov.in/"
+  },
+  {
+    "name": "Pradhan Mantri Awas Yojana (PMAY)",
+    "category": "Housing & Infrastructure",
+    "age": "18+",
+    "occupation": "Any",
+    "income": "Low (Annual income under ₹6 Lakhs)",
+    "state": "All",
+    "gender": "All",
+    "benefit": "Financial subsidy up to ₹2.67 Lakhs on home loans or direct housing assistance of ₹1.2 Lakhs in rural areas.",
+    "details": "Aims to provide eco-friendly, pucca housing with toilets, water, and power connection to all urban and rural homeless or poor families.",
+    "apply_link": "https://pmayg.nic.in/"
+  },
+  {
+    "name": "Skill India (Pradhan Mantri Kaushal Vikas Yojana - PMKVY)",
+    "category": "Education & Skill Development",
+    "age": "15-45",
+    "occupation": "Student / Unemployed Youth",
+    "income": "Any",
+    "state": "All",
+    "gender": "All",
+    "benefit": "Free industry-relevant skill training, recognized skill certification, assessment, and job placement support.",
+    "details": "Encourages and promotes skill development in the country by providing free short-term skill training and monetary rewards for certification.",
+    "apply_link": "https://www.pmkvyofficial.org/"
+  },
+  {
+    "name": "Ayushman Bharat (PM-JAY)",
+    "category": "Healthcare & Wellness",
+    "age": "Any",
+    "occupation": "Any",
+    "income": "Low (Families listed in SECC-2011)",
+    "state": "All",
+    "gender": "All",
+    "benefit": "Cashless health cover of up to ₹5,000,000 per family per year for secondary and tertiary care hospitalization.",
+    "details": "The largest public health insurance scheme in the world, covering pre-existing diseases, diagnostics, drugs, and hospital rooms.",
+    "apply_link": "https://dashboard.pmjay.gov.in/"
+  },
+  {
+    "name": "Sukanya Samriddhi Yojana (SSY)",
+    "category": "Girls Financial Support",
+    "age": "0-10 (Girl Child)",
+    "occupation": "Student / Child",
+    "income": "Any",
+    "state": "All",
+    "gender": "Female",
+    "benefit": "High-interest savings rate (currently 8.2% p.a.) with tax exemptions (EEE status) and maturity payouts on reaching 21 years of age.",
+    "details": "A small deposit savings scheme specifically for the girl child, aiming to meet their education and marriage financial needs.",
+    "apply_link": "https://www.indiapost.gov.in/"
+  },
+  {
+    "name": "Atal Pension Yojana (APY)",
+    "category": "Pension & Social Security",
+    "age": "18-40",
+    "occupation": "Unorganized Sector worker",
+    "income": "Low to Medium (Non-taxpayers)",
+    "state": "All",
+    "gender": "All",
+    "benefit": "Guaranteed minimum pension of ₹1,000, ₹2,000, ₹3,000, ₹4,000, or ₹5,000 per month after the age of 60.",
+    "details": "A pension scheme targeting workers in the unorganized sector, ensuring monthly income security in old age based on contributions.",
+    "apply_link": "https://www.npscra.nsdl.co.in/"
+  },
+  {
+    "name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+    "category": "Fuel & Energy",
+    "age": "18+",
+    "occupation": "Any / Housewife",
+    "income": "Low (BPL Household)",
+    "state": "All",
+    "gender": "Female",
+    "benefit": "Free LPG Gas connection, financial support of ₹1,600, first cylinder refill, and stove for BPL households.",
+    "details": "Provides clean cooking fuel to women in below-poverty-line families to replace smoky, traditional cooking fuels.",
+    "apply_link": "https://www.pmuy.gov.in/"
+  },
+  {
+    "name": "Pradhan Mantri Mudra Yojana (PMMY)",
+    "category": "Business & Entrepreneurship",
+    "age": "18+",
+    "occupation": "Business Owner / Entrepreneur / Self-employed",
+    "income": "Any",
+    "state": "All",
+    "gender": "All",
+    "benefit": "Collateral-free business loans up to ₹10 Lakhs under Shishu (up to ₹50k), Kishor (up to ₹5L), and Tarun (up to ₹10L) categories.",
+    "details": "Provides funding to non-corporate, non-farm small and micro enterprises to facilitate business set up, expansion, and modernization.",
+    "apply_link": "https://www.mudra.org.in/"
+  },
+  {
+    "name": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+    "category": "Financial Services",
+    "age": "10+",
+    "occupation": "Any",
+    "income": "Any",
+    "state": "All",
+    "gender": "All",
+    "benefit": "Zero-balance bank account, free RuPay debit card, ₹2 Lakh built-in accident insurance, and ₹10,000 overdraft facility.",
+    "details": "A national financial inclusion mission ensuring access to financial services like savings accounts, remittances, credit, insurance, and pensions.",
+    "apply_link": "https://pmjdy.gov.in/"
+  }
+]

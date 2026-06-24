@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Government Scheme Finder | AI-Powered Guidance</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2pdf.js for client-side PDF downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dark-theme">
+    <div class="background-radial"></div>
+    <div class="background-grid"></div>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="main-header glass-card">
+            <div class="logo-container">
+                <div class="logo-icon-wrapper">
+                    <i class="fa-solid fa-landmark-flag logo-icon"></i>
+                </div>
+                <div class="logo-text">
+                    <h1 id="txt-app-title">GovScheme Finder</h1>
+                    <span id="txt-app-subtitle">AI-Powered Eligibility & Directory</span>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <!-- Language Selector -->
+                <div class="language-dropdown-wrapper">
+                    <i class="fa-solid fa-language lang-icon"></i>
+                    <select id="lang-select" class="lang-select-dropdown">
+                        <option value="English" selected>English</option>
+                        <option value="Hindi">हिन्दी (Hindi)</option>
+                        <option value="Telugu">తెలుగు (Telugu)</option>
+                        <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+                    </select>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark mode">
+                    <i class="fa-solid fa-moon moon-icon"></i>
+                    <i class="fa-solid fa-sun sun-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation Buttons (3 Tabs) -->
+        <nav class="nav-tabs-wrapper glass-card">
+            <button class="nav-tab active" data-tab="tab-all-schemes">
+                <i class="fa-solid fa-globe tab-icon"></i>
+                <span id="txt-nav-all">All Schemes in India</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-find-schemes">
+                <i class="fa-solid fa-wand-magic-sparkles tab-icon"></i>
+                <span id="txt-nav-find">Find My Schemes</span>
+            </button>
+            <button class="nav-tab" data-tab="tab-received-schemes">
+                <i class="fa-solid fa-circle-check tab-icon"></i>
+                <span id="txt-nav-received">Already Received Schemes</span>
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-container">
+
+            <!-- TAB 1: ALL SCHEMES IN INDIA -->
+            <section id="tab-all-schemes" class="tab-panel active">
+                <div class="section-header">
+                    <h2 id="title-all-schemes">Government Schemes Directory</h2>
+                    <p id="desc-all-schemes">Browse and filter official national schemes currently active across India.</p>
+                </div>
+
+                <!-- Search and State Filters -->
+                <div class="filters-bar glass-card">
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="scheme-search" placeholder="Search schemes by name, benefits, or category...">
+                    </div>
+                    <div class="filter-dropdown-wrapper">
+                        <i class="fa-solid fa-filter filter-icon"></i>
+                        <select id="category-filter" class="filter-select">
+                            <option value="All">All Categories</option>
+                            <option value="Agriculture">Agriculture</option>
+                            <option value="Housing">Housing & Infrastructure</option>
+                            <option value="Education">Education & Skills</option>
+                            <option value="Healthcare">Healthcare & Wellness</option>
+                            <option value="Social Security">Social Security & Pension</option>
+                            <option value="Financial">Financial Services</option>
+                            <option value="Female">Women Empowerment</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Schemes Grid -->
+                <div class="schemes-grid" id="all-schemes-grid">
+                    <!-- Cards will be dynamically injected here -->
+                    <div class="loading-shimmer-grid">
+                        <div class="shimmer-card glass-card"></div>
+                        <div class="shimmer-card glass-card"></div>
+                        <div class="shimmer-card glass-card"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: FIND MY SCHEMES (ELIGIBILITY FINDER) -->
+            <section id="tab-find-schemes" class="tab-panel">
+                <div class="grid-form-results">
+                    <!-- Form Card -->
+                    <div class="form-container-card glass-card">
+                        <div class="card-header-icon">
+                            <i class="fa-solid fa-id-card-clip"></i>
+                            <h2 id="title-eligibility-form">Check Eligibility</h2>
+                        </div>
+                        <p id="desc-eligibility-form" class="card-subtitle">Fill in your profile or use voice input to discover matching AI recommendations.</p>
+                        
+                        <form id="eligibility-form" class="eligibility-form">
+                            <!-- Name -->
+                            <div class="form-group">
+                                <label for="input-name" id="lbl-name">Full Name</label>
+                                <div class="input-voice-wrapper">
+                                    <input type="text" id="input-name" placeholder="Enter your name" required>
+                                    <button type="button" class="voice-btn" data-target="input-name" title="Speak to input">
+                                        <i class="fa-solid fa-microphone"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <!-- Age -->
+                                <div class="form-group">
+                                    <label for="input-age" id="lbl-age">Age (Years)</label>
+                                    <div class="input-voice-wrapper">
+                                        <input type="number" id="input-age" placeholder="Age" min="1" max="120" required>
+                                        <button type="button" class="voice-btn" data-target="input-age" title="Speak to input">
+                                            <i class="fa-solid fa-microphone"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- Gender -->
+                                <div class="form-group">
+                                    <label for="input-gender" id="lbl-gender">Gender</label>
+                                    <select id="input-gender" class="form-select" required>
+                                        <option value="" disabled selected>Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other / Transgender</option>
+                                        <option value="All">Prefer not to say</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <!-- State -->
+                                <div class="form-group">
+                                    <label for="input-state" id="lbl-state">State / UT</label>
+                                    <select id="input-state" class="form-select" required>
+                                        <option value="" disabled selected>Select State</option>
+                                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                        <option value="Assam">Assam</option>
+                                        <option value="Bihar">Bihar</option>
+                                        <option value="Chhattisgarh">Chhattisgarh</option>
+                                        <option value="Delhi">Delhi (NCT)</option>
+                                        <option value="Goa">Goa</option>
+                                        <option value="Gujarat">Gujarat</option>
+                                        <option value="Haryana">Haryana</option>
+                                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                        <option value="Jammu & Kashmir">Jammu & Kashmir</option>
+                                        <option value="Jharkhand">Jharkhand</option>
+                                        <option value="Karnataka">Karnataka</option>
+                                        <option value="Kerala">Kerala</option>
+                                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                        <option value="Maharashtra">Maharashtra</option>
+                                        <option value="Manipur">Manipur</option>
+                                        <option value="Meghalaya">Meghalaya</option>
+                                        <option value="Mizoram">Mizoram</option>
+                                        <option value="Nagaland">Nagaland</option>
+                                        <option value="Odisha">Odisha</option>
+                                        <option value="Punjab">Punjab</option>
+                                        <option value="Rajasthan">Rajasthan</option>
+                                        <option value="Sikkim">Sikkim</option>
+                                        <option value="Tamil Nadu">Tamil Nadu</option>
+                                        <option value="Telangana">Telangana</option>
+                                        <option value="Tripura">Tripura</option>
+                                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                        <option value="Uttarakhand">Uttarakhand</option>
+                                        <option value="West Bengal">West Bengal</option>
+                                    </select>
+                                </div>
+                                <!-- Occupation -->
+                                <div class="form-group">
+                                    <label for="input-occupation" id="lbl-occupation">Occupation</label>
+                                    <div class="input-voice-wrapper">
+                                        <input type="text" id="input-occupation" placeholder="e.g. Farmer, Student, Teacher" required>
+                                        <button type="button" class="voice-btn" data-target="input-occupation" title="Speak to input">
+                                            <i class="fa-solid fa-microphone"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Annual Income -->
+                            <div class="form-group">
+                                <label for="input-income" id="lbl-income">Annual Family Income (₹)</label>
+                                <div class="input-voice-wrapper">
+                                    <input type="number" id="input-income" placeholder="e.g. 150000" min="0" required>
+                                    <button type="button" class="voice-btn" data-target="input-income" title="Speak to input">
+                                        <i class="fa-solid fa-microphone"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Find Button -->
+                            <button type="submit" class="submit-btn" id="btn-submit">
+                                <span id="txt-btn-find">Find My Schemes</span>
+                                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- AI Results Section -->
+                    <div class="results-container">
+                        <!-- Welcome / Empty State -->
+                        <div class="results-empty-state glass-card" id="results-empty">
+                            <div class="empty-icon-pulse">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <h3 id="txt-ready-ai">AI Advisor Ready</h3>
+                            <p id="txt-ready-ai-desc">Submit your profile to allow Llama-3.3 AI to evaluate matching criteria, eligibility scores, and custom benefit structures.</p>
+                        </div>
+
+                        <!-- Loading Shimmer State -->
+                        <div class="results-loading-state glass-card hidden" id="results-loading">
+                            <div class="spinner-wrapper">
+                                <div class="cosmic-spinner"></div>
+                            </div>
+                            <h3 id="txt-analyzing">Analyzing Eligibility...</h3>
+                            <p id="txt-analyzing-desc">Scanning state policies, national central schemes, and calculating matching metrics using Groq AI.</p>
+                        </div>
+
+                        <!-- Results Content -->
+                        <div class="results-content-wrapper hidden" id="results-content">
+                            <div class="results-header-actions">
+                                <div class="results-title-info">
+                                    <h3 id="txt-matches-found">Eligible Schemes Found</h3>
+                                    <span id="txt-matched-for">Matched for citizen profile</span>
+                                </div>
+                                <button id="btn-download-pdf" class="pdf-btn" title="Download Report as PDF">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                    <span id="txt-download-pdf">Download PDF</span>
+                                </button>
+                            </div>
+
+                            <div class="eligible-schemes-list" id="eligible-schemes-list">
+                                <!-- Cards dynamically loaded -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: ALREADY RECEIVED SCHEMES -->
+            <section id="tab-received-schemes" class="tab-panel">
+                <div class="section-header">
+                    <h2 id="title-received-schemes">My Received Schemes Tracker</h2>
+                    <p id="desc-received-schemes">Keep a digital record of the benefits you have already obtained from the government.</p>
+                </div>
+
+                <div class="received-layout-grid">
+                    <!-- Add Record Form Card -->
+                    <div class="add-received-card glass-card">
+                        <div class="card-header-icon small">
+                            <i class="fa-solid fa-circle-plus"></i>
+                            <h3 id="title-add-received">Record a Scheme Benefit</h3>
+                        </div>
+                        
+                        <form id="received-form" class="received-form">
+                            <div class="form-group">
+                                <label for="rec-scheme-name" id="lbl-rec-name">Scheme Name</label>
+                                <select id="rec-scheme-name" class="form-select" required>
+                                    <!-- Populated dynamically from local schemes list -->
+                                </select>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="rec-date" id="lbl-rec-date">Date Received</label>
+                                    <input type="date" id="rec-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="rec-amount" id="lbl-rec-amount">Benefit details (e.g. ₹2000, Free Stove)</label>
+                                    <input type="text" id="rec-amount" placeholder="e.g. ₹2000 cash, subsidy" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rec-notes" id="lbl-rec-notes">Remarks / Notes</label>
+                                <textarea id="rec-notes" rows="2" placeholder="Any application IDs or references (optional)"></textarea>
+                            </div>
+
+                            <button type="submit" class="submit-btn secondary" id="btn-add-received">
+                                <span id="txt-btn-add-received">Add to Records</span>
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Records Table Card -->
+                    <div class="records-display-card glass-card">
+                        <div class="records-header">
+                            <h3 id="title-received-list">Benefit Receipt History</h3>
+                            <button id="btn-clear-records" class="text-danger-btn" title="Clear all history">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="records-table">
+                                <thead>
+                                    <tr>
+                                        <th id="th-scheme">Scheme</th>
+                                        <th id="th-date">Date</th>
+                                        <th id="th-benefit">Benefit Details</th>
+                                        <th id="th-notes">Notes</th>
+                                        <th style="width: 50px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="received-records-tbody">
+                                    <!-- Dynamic rows -->
+                                    <tr class="empty-table-row">
+                                        <td colspan="5" class="no-records-msg" id="msg-no-records">No schemes recorded yet. Add your benefits using the form on the left.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Government Links & Help Desk -->
+        <section class="quick-links-section glass-card">
+            <h3 id="txt-official-portals">Official Indian Government Portals</h3>
+            <div class="links-flex">
+                <a href="https://www.india.gov.in/" target="_blank" class="govt-link-badge">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span>National Portal of India</span>
+                </a>
+                <a href="https://www.myscheme.gov.in/" target="_blank" class="govt-link-badge">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span>myScheme Portal</span>
+                </a>
+                <a href="https://www.nvsp.in/" target="_blank" class="govt-link-badge">
+                    <i class="fa-solid fa-address-card"></i>
+                    <span>National Voters Service (NVSP)</span>
+                </a>
+                <a href="https://uidai.gov.in/" target="_blank" class="govt-link-badge">
+                    <i class="fa-solid fa-fingerprint"></i>
+                    <span>UIDAI (Aadhaar Portal)</span>
+                </a>
+                <a href="https://digilocker.gov.in/" target="_blank" class="govt-link-badge">
+                    <i class="fa-solid fa-vault"></i>
+                    <span>DigiLocker</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer Section -->
+        <footer class="app-footer">
+            <p id="txt-footer-disclaimer">&copy; 2026 GovScheme Finder. Built with Groq Llama-3.3 for educational portfolios. Always double-check eligibility with official portals.</p>
+        </footer>
+    </div>
+
+    <!-- Voice Recording Visual Feedback Overlay -->
+    <div id="voice-overlay" class="voice-listening-overlay hidden">
+        <div class="voice-card glass-card">
+            <div class="voice-mic-wave">
+                <i class="fa-solid fa-microphone active-mic"></i>
+                <div class="pulse-ring ring-1"></div>
+                <div class="pulse-ring ring-2"></div>
+            </div>
+            <h4 id="txt-voice-listening">Listening...</h4>
+            <p id="txt-voice-speak">Speak clearly into your microphone now.</p>
+            <button id="btn-cancel-voice" class="cancel-btn">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Floating AI Chatbot Assistant -->
+    <div class="chatbot-wrapper">
+        <!-- Floating Button -->
+        <button id="chatbot-toggle-btn" class="chatbot-toggle-btn" aria-label="Open AI Assistant">
+            <i class="fa-solid fa-comments chat-open-icon"></i>
+            <i class="fa-solid fa-xmark chat-close-icon hidden"></i>
+            <span class="chat-badge">AI</span>
+        </button>
+
+        <!-- Chat Window Panel -->
+        <div id="chatbot-panel" class="chatbot-panel glass-card hidden">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <h4 id="txt-chat-bot-title">Scheme Sahayak (AI)</h4>
+                        <span id="txt-chat-bot-status"><span class="status-dot"></span> Online</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message Area -->
+            <div class="chat-body" id="chat-messages-container">
+                <div class="chat-msg bot">
+                    <div class="chat-bubble" id="txt-chat-welcome">
+                        Namaste! I am your AI Scheme assistant (Sahayak). You can ask me any questions about Indian government schemes, how to apply, or check your eligibility in English, Hindi, or Telugu.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="chat-suggestions">
+                <button class="chat-suggest-btn" data-query="How to apply for PM-Kisan?">PM-Kisan</button>
+                <button class="chat-suggest-btn" data-query="What is Ayushman Bharat card benefit?">Ayushman Bharat</button>
+                <button class="chat-suggest-btn" data-query="Are students eligible for Skill India?">Skill India</button>
+            </div>
+
+            <!-- Chat Form -->
+            <form id="chat-input-form" class="chat-input-form">
+                <input type="text" id="chat-user-message" placeholder="Ask something about schemes..." required autocomplete="off">
+                <button type="submit" class="chat-send-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Client Logic JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
